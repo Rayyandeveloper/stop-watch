@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop Watch</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /* 🔥 Background image (royalty-free aesthetic dark wallpaper) */
+      /* background: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1400&q=80')  */
+      background-image: url(img/Screenshot_2.png);
+      background-repeat: no-repeat;
+      background-size:cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* dark overlay for readability */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 200, 0.04);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      width: 340px;
+      transition: all 0.4s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      letter-spacing: 1px;
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc70;
+    }
+
+    #boxes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    #boxes div {
+      margin: 0 8px;
+      min-width: 65px;
+      text-align: center;
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.1); /* transparent glass */
+      backdrop-filter: blur(5px);
+      box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    #boxes div:hover {
+      background: rgba(0, 255, 204, 0.2);
+      box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+      transform: scale(1.08);
+    }
+
+    .btns {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    button {
+      background: linear-gradient(145deg, #1c1c1c, #111);
+      border: 1px solid #333;
+      color: #eee;
+      padding: 10px 22px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+    }
+
+    button:hover {
+      background: linear-gradient(145deg, #00ffcc, #0099ff);
+      color: #000;
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.6);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⏱ Stopwatch</h1>
+
+    <div id="boxes">
+      <div id="min">00</div>:
+      <div id="sec">00</div>:
+      <div id="mlsec">00</div>
+    </div>
+
+    <div class="btns">
+      <button id="start" onclick="start()">Start</button>
+      <button id="stop" onclick="stop()">Stop</button>
+      <button id="restart" onclick="restart()">Restart</button>
+    </div>
+  </div>
+
+  <script>
+    let minNum = document.getElementById('min');
+    let secNum = document.getElementById('sec');
+    let mlsecNum = document.getElementById('mlsec');
+
+    let min = 0;
+    let sec = 0;
+    let mlsec = 0;
+
+    let interval;
+
+    function timer(){
+        ++mlsec
+        console.log(mlsec);
+        mlsecNum.innerHTML = `${mlsec}`;
+        if(mlsec === 100){
+            console.log("1 Sec");
+            mlsec = 0;
+            ++sec
+            secNum.innerHTML = `${sec}`;
+            if(sec === 60){
+            console.log("1 Min");
+            sec = 0;
+            ++min
+            minNum.innerHTML = `${min}`;
+            }
+        }
+    }
+
+    function start(){
+        interval = setInterval(timer, 10);
+    }
+    function stop(){
+        clearInterval(interval);
+    }
+    function restart(){
+        clearInterval(interval);
+        min = 0;
+        sec = 0;
+        mlsec = 0;
+        mlsecNum.innerHTML = `${mlsec}0`;
+        secNum.innerHTML = `${sec}0`;
+        minNum.innerHTML = `${min}0`;
+    }
+  </script>
+</body>
+</html>
